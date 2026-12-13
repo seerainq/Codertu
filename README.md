@@ -1,4 +1,4 @@
-# CodeRtu
+# CodeRTU
 
 Учебный сайт о языках программирования Python, JavaScript и C++.
 
