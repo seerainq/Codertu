@@ -1,0 +1,10 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round">
+    <rect x="30" y="30" width="60" height="60" rx="10"/>
+    <path d="M45 18 V30 M60 18 V30 M75 18 V30"/>
+    <path d="M45 90 V102 M60 90 V102 M75 90 V102"/>
+    <path d="M18 45 H30 M18 60 H30 M18 75 H30"/>
+    <path d="M90 45 H102 M90 60 H102 M90 75 H102"/>
+  </g>
+  <rect x="46" y="46" width="28" height="28" rx="6" fill="#8b5cf6"/>
+</svg>

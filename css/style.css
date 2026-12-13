@@ -1,0 +1,880 @@
+/* Основные настройки страницы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b0e17;
+    color: #f1f3f9;
+}
+
+/* Шапка сайта */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: #111522;
+    border-bottom: 1px solid #252b3b;
+}
+
+header h1 {
+    color: #8b5cf6;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #c5c9d6;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #8b5cf6;
+}
+
+/* Главная часть */
+main {
+    text-align: center;
+    padding: 120px 20px;
+}
+
+main h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+main p {
+    color: #a5aabd;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Нижняя часть */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777f94;
+    border-top: 1px solid #252b3b;
+}
+
+/* Приветственный блок */
+.hero {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero-label {
+    color: #8b5cf6;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #a5aabd;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #8b5cf6;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #7544df;
+}
+
+/* Карточки языков */
+.popular {
+    padding: 50px 8% 100px;
+}
+
+.popular > h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.language-cards {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.language-card {
+    flex: 1;
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.language-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.language-card h3 {
+    color: #8b5cf6;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.language-card p {
+    color: #a5aabd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.language-card a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+/* Страница бесплатных курсов */
+.courses-page {
+    padding: 70px 8%;
+}
+
+.course-section {
+    margin-bottom: 70px;
+}
+
+.course-section > h2 {
+    color: #a78bfa;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.course-intro {
+    color: #a5aabd;
+    margin-bottom: 25px;
+}
+
+.course-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.course-card {
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.course-type {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.course-card h3 {
+    font-size: 21px;
+    margin: 18px 0 12px;
+}
+
+.course-card p {
+    color: #a5aabd;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.course-card a {
+    display: inline-block;
+    color: white;
+    background-color: #7544df;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.course-card a:hover {
+    background-color: #8b5cf6;
+}
+
+@media (max-width: 900px) {
+    .course-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .course-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Поиск курсов */
+.course-search {
+    max-width: 650px;
+    margin: 0 auto 60px;
+}
+
+.course-search input {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: #151b2b;
+    border: 1px solid #353d52;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.course-search input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px #8b5cf633;
+}
+
+.course-search input::placeholder {
+    color: #777f94;
+}
+
+/* Страница отдельного языка */
+.language-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 70px 30px;
+}
+
+.language-intro {
+    text-align: center;
+    padding: 60px 25px;
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.language-intro h2 {
+    color: #a78bfa;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.language-intro p {
+    color: #a5aabd;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.language-content {
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 15px;
+    padding: 35px;
+}
+
+.language-content h2 {
+    color: #a78bfa;
+    font-size: 25px;
+    margin: 25px 0 15px;
+}
+
+.language-content h2:first-child {
+    margin-top: 0;
+}
+
+.language-content p {
+    color: #a5aabd;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.language-content pre {
+    background-color: #0b0e17;
+    border: 1px solid #353d52;
+    border-radius: 10px;
+    padding: 25px;
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.language-content code {
+    color: #86efac;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.language-resources {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.language-resources a {
+    color: #c4b5fd;
+    text-decoration: none;
+    background-color: #20283b;
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.language-resources a:hover {
+    background-color: #35265b;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .language-page {
+        padding: 35px 15px;
+    }
+
+    .language-content {
+        padding: 20px;
+    }
+
+    .language-intro h2 {
+        font-size: 38px;
+    }
+}
+
+/* Страница сравнения */
+.compare-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 30px;
+    text-align: left;
+}
+
+.compare-intro {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.compare-intro h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.compare-section {
+    margin-bottom: 60px;
+}
+
+.compare-section > h3 {
+    color: #a78bfa;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.compare-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #252b3b;
+    border-radius: 12px;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #151b2b;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid #252b3b;
+    color: #c5c9d6;
+    line-height: 1.5;
+    min-width: 140px;
+}
+
+.compare-table th {
+    color: #a78bfa;
+    background-color: #111522;
+}
+
+.compare-table tr:last-child td {
+    border-bottom: none;
+}
+
+.compare-table td:first-child {
+    color: #f1f3f9;
+    font-weight: bold;
+}
+
+.compare-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.compare-card {
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.compare-card h3 {
+    color: #8b5cf6;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.compare-card .compare-summary {
+    color: #a5aabd;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.compare-card h4 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.compare-card .pros-title {
+    color: #86efac;
+}
+
+.compare-card .cons-title {
+    color: #fca5a5;
+}
+
+.compare-card ul {
+    list-style: none;
+}
+
+.compare-card li {
+    color: #a5aabd;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-left: 18px;
+    position: relative;
+}
+
+.compare-card .pros li::before {
+    content: "+";
+    color: #86efac;
+    position: absolute;
+    left: 0;
+}
+
+.compare-card .cons li::before {
+    content: "−";
+    color: #fca5a5;
+    position: absolute;
+    left: 0;
+}
+
+.compare-choice {
+    background-color: #151b2b;
+    border: 1px solid #252b3b;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.compare-choice ul {
+    list-style: none;
+}
+
+.compare-choice li {
+    color: #a5aabd;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.compare-choice li strong {
+    color: #c4b5fd;
+}
+
+.compare-choice a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.compare-choice a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .compare-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .compare-page {
+        padding: 35px 15px;
+    }
+
+    .compare-intro h2 {
+        font-size: 30px;
+    }
+}
+
+/* Обновление: шрифты, логотип и картинки */
+body {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+input,
+button {
+    font-family: inherit;
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.logo-img {
+    width: 42px;
+    height: 42px;
+}
+
+nav a {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+main p {
+    font-size: 19px;
+}
+
+.hero h2 {
+    font-size: 56px;
+    font-weight: 800;
+}
+
+.hero-label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: 20px;
+}
+
+.hero-button {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 36px;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 60px auto 0;
+    filter: drop-shadow(0 20px 40px rgba(139, 92, 246, 0.25));
+}
+
+.popular > h2 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.language-icon {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+}
+
+.language-card h3 {
+    font-size: 28px;
+}
+
+.language-card p {
+    font-size: 17px;
+}
+
+.language-card a {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.course-card h3 {
+    font-size: 23px;
+}
+
+.course-card p,
+.course-card a {
+    font-size: 16px;
+}
+
+.language-content h2 {
+    font-size: 28px;
+}
+
+.language-content p {
+    font-size: 18px;
+}
+
+.language-content pre code,
+.language-content code {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 16px;
+}
+
+.language-resources a {
+    font-size: 17px;
+}
+
+.compare-table th,
+.compare-table td,
+.compare-card li {
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* ===== Адаптация под телефоны и планшеты ===== */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Планшеты и небольшие экраны */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 5%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 22px;
+    }
+
+    nav a {
+        padding: 6px 4px;
+    }
+
+    main {
+        padding: 70px 20px;
+    }
+
+    .hero {
+        padding: 50px 10px;
+    }
+
+    .popular {
+        padding: 30px 5% 60px;
+    }
+
+    .language-cards {
+        flex-direction: column;
+    }
+
+    .courses-page {
+        padding: 40px 5%;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    .logo-img {
+        width: 36px;
+        height: 36px;
+    }
+
+    nav a {
+        font-size: 15px;
+    }
+
+    main {
+        padding: 50px 15px;
+    }
+
+    main h2 {
+        font-size: 30px;
+    }
+
+    main p {
+        font-size: 17px;
+    }
+
+    /* Главная */
+    .hero {
+        padding: 30px 5px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .hero-button {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-image {
+        margin-top: 40px;
+    }
+
+    .popular > h2 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+
+    .language-card {
+        padding: 22px;
+    }
+
+    .language-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .language-card h3 {
+        font-size: 24px;
+    }
+
+    /* Бесплатные курсы */
+    .catalog-heading h2 {
+        font-size: 28px;
+    }
+
+    .course-search {
+        margin-bottom: 35px;
+    }
+
+    .course-section {
+        margin-bottom: 45px;
+    }
+
+    .course-section > h2 {
+        font-size: 26px;
+    }
+
+    .course-card {
+        padding: 20px;
+    }
+
+    /* Страницы языков */
+    .language-intro {
+        padding: 35px 18px;
+    }
+
+    .language-intro h2 {
+        font-size: 34px;
+    }
+
+    .language-intro p {
+        font-size: 16px;
+    }
+
+    .language-content h2 {
+        font-size: 22px;
+    }
+
+    .language-content p {
+        font-size: 16px;
+    }
+
+    .language-content pre {
+        padding: 15px;
+    }
+
+    .language-content pre code,
+    .language-content code {
+        font-size: 14px;
+    }
+
+    .language-resources a {
+        font-size: 16px;
+    }
+
+    /* Сравнение */
+    .compare-section > h3 {
+        font-size: 22px;
+    }
+
+    .compare-card,
+    .compare-choice {
+        padding: 20px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+}

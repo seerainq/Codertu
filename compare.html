@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Сравнение языков — CodeRTU</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1><img src="images/logo.svg" alt="" class="logo-img">CodeRTU</h1>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="languages.html">Языки программирования</a>
+            <a href="courses.html">Бесплатные курсы</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="test.html">Тест</a>
+            <a href="about.html">О проекте</a>
+        </nav>
+    </header>
+
+    <main class="compare-page">
+
+        <section class="compare-intro">
+            <h2>Сравнение языков программирования</h2>
+            <p>
+                C++, Python и JavaScript решают разные задачи.
+                Посмотри, чем они отличаются, и выбери подходящий.
+            </p>
+        </section>
+
+        <!-- Таблица -->
+        <section class="compare-section">
+            <h3>Коротко в таблице</h3>
+
+            <div class="compare-table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>C++</th>
+                            <th>Python</th>
+                            <th>JavaScript</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Сложность изучения</td>
+                            <td>Высокая</td>
+                            <td>Низкая</td>
+                            <td>Средняя</td>
+                        </tr>
+                        <tr>
+                            <td>Скорость работы программ</td>
+                            <td>Очень высокая</td>
+                            <td>Ниже, чем у C++ и JavaScript</td>
+                            <td>Высокая для своих задач</td>
+                        </tr>
+                        <tr>
+                            <td>Основные области</td>
+                            <td>Игры, системные программы, драйверы</td>
+                            <td>Данные, ИИ, автоматизация, веб-серверы</td>
+                            <td>Сайты, веб-приложения, браузерные игры</td>
+                        </tr>
+                        <tr>
+                            <td>Типизация</td>
+                            <td>Статическая (типы задаются заранее)</td>
+                            <td>Динамическая</td>
+                            <td>Динамическая</td>
+                        </tr>
+                        <tr>
+                            <td>Работа с памятью</td>
+                            <td>В основном вручную</td>
+                            <td>Автоматическая</td>
+                            <td>Автоматическая</td>
+                        </tr>
+                        <tr>
+                            <td>Где запускается</td>
+                            <td>Компьютер, консоли, встроенные устройства</td>
+                            <td>Компьютер, сервер</td>
+                            <td>Браузер, сервер (Node.js)</td>
+                        </tr>
+                        <tr>
+                            <td>Первый язык для новичка</td>
+                            <td>Скорее нет</td>
+                            <td>Да, лучший выбор</td>
+                            <td>Да, если интересен веб</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Плюсы и минусы -->
+        <section class="compare-section">
+            <h3>Плюсы и минусы каждого языка</h3>
+
+            <div class="compare-cards">
+
+                <div class="compare-card">
+                    <h3>C++</h3>
+                    <p class="compare-summary">
+                        Самый быстрый и самый сложный из трёх.
+                    </p>
+
+                    <h4 class="pros-title">Плюсы</h4>
+                    <ul class="pros">
+                        <li>Максимальная скорость: программы работают быстрее, чем на Python и JavaScript</li>
+                        <li>Полный контроль над памятью и ресурсами компьютера</li>
+                        <li>Основа для игр, браузеров, операционных систем</li>
+                        <li>Помогает понять, как на самом деле устроен компьютер</li>
+                    </ul>
+
+                    <h4 class="cons-title">Минусы</h4>
+                    <ul class="cons">
+                        <li>Самый высокий порог входа среди трёх языков</li>
+                        <li>Ручная работа с памятью легко приводит к ошибкам</li>
+                        <li>Код длиннее, чем на Python, и пишется дольше</li>
+                        <li>Нужно настраивать компилятор и среду разработки</li>
+                    </ul>
+                </div>
+
+                <div class="compare-card">
+                    <h3>Python</h3>
+                    <p class="compare-summary">
+                        Самый простой и читаемый язык для старта.
+                    </p>
+
+                    <h4 class="pros-title">Плюсы</h4>
+                    <ul class="pros">
+                        <li>Простой синтаксис: код читается почти как обычный текст</li>
+                        <li>Программы пишутся быстрее и короче, чем на C++</li>
+                        <li>Огромное число библиотек для данных, ИИ и автоматизации</li>
+                        <li>Подходит и новичкам, и профессионалам</li>
+                    </ul>
+
+                    <h4 class="cons-title">Минусы</h4>
+                    <ul class="cons">
+                        <li>Работает медленнее, чем C++</li>
+                        <li>Почти не применяется для интерфейсов сайтов в браузере</li>
+                        <li>В больших проектах динамическая типизация допускает скрытые ошибки</li>
+                        <li>Для мобильных приложений и игр используется редко</li>
+                    </ul>
+                </div>
+
+                <div class="compare-card">
+                    <h3>JavaScript</h3>
+                    <p class="compare-summary">
+                        Язык, который работает прямо в браузере.
+                    </p>
+
+                    <h4 class="pros-title">Плюсы</h4>
+                    <ul class="pros">
+                        <li>Работает в любом браузере, ничего не нужно устанавливать</li>
+                        <li>Результат виден сразу: кнопки, анимации, формы</li>
+                        <li>Единственный язык для интерактивности на сайтах</li>
+                        <li>Через Node.js подходит и для серверной части</li>
+                    </ul>
+
+                    <h4 class="cons-title">Минусы</h4>
+                    <ul class="cons">
+                        <li>Есть странности в поведении, например при сравнении разных типов</li>
+                        <li>Динамическая типизация делает ошибки менее заметными</li>
+                        <li>Много фреймворков, и новичку легко запутаться</li>
+                        <li>Для тяжёлых вычислений уступает C++</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Что выбрать -->
+        <section class="compare-section">
+            <h3>Что выбрать?</h3>
+
+            <div class="compare-choice">
+                <ul>
+                    <li><strong>Хочешь делать игры или системные программы</strong> — выбирай <a href="cpp.html">C++</a>.</li>
+                    <li><strong>Нужен простой первый язык, интересны данные и ИИ</strong> — выбирай <a href="python.html">Python</a>.</li>
+                    <li><strong>Хочешь создавать сайты и видеть результат сразу</strong> — выбирай <a href="javascript.html">JavaScript</a>.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CodeRTU</p>
+    </footer>
+
+</body>
+</html>
