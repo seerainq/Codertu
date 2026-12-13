@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Тест: какой язык выбрать — CodeRTU</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .quiz-page { max-width: 720px; margin: 0 auto; padding: 60px 20px; }
+        .quiz-page > h2 { font-size: 34px; text-align: center; margin-bottom: 12px; }
+        .quiz-page > p { color: #a5aabd; text-align: center; margin-bottom: 30px; }
+        .quiz-box { background: #151b2b; color: #f1f3f9; border: 1px solid #252b3b; border-radius: 14px; padding: 30px 24px; }
+        .quiz-step { color: #a5aabd; font-size: 14px; margin-bottom: 10px; }
+        .quiz-track { height: 6px; background: #20283b; border-radius: 3px; overflow: hidden; }
+        .quiz-fill { height: 100%; background: #8b5cf6; }
+        .quiz-box h3 { font-size: 22px; margin: 24px 0 18px; }
+        .quiz-box button, .quiz-link { font: inherit; cursor: pointer; border-radius: 10px; }
+        .quiz-option { display: block; width: 100%; text-align: left; margin-bottom: 12px; padding: 15px 18px; background: #20283b; color: #f1f3f9; border: 1px solid #252b3b; }
+        .quiz-option:hover { border-color: #8b5cf6; }
+        .quiz-box button:focus-visible, .quiz-link:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+        .quiz-back { background: none; border: 0; color: #c4b5fd; padding: 8px 0; }
+        .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .quiz-link { padding: 12px 18px; background: #5b3bc4; color: #fff; text-decoration: none; border: 1px solid #8b5cf6; }
+        .quiz-link.secondary { background: transparent; color: #c4b5fd; }
+        .quiz-row { margin-top: 14px; font-size: 14px; }
+        .quiz-row span { display: block; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><img src="images/logo.svg" alt="" class="logo-img">CodeRTU</h1>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="languages.html">Языки программирования</a>
+            <a href="courses.html">Бесплатные курсы</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="test.html">Тест</a>
+            <a href="about.html">О проекте</a>
+        </nav>
+    </header>
+
+    <main class="quiz-page">
+        <h2>Какой язык тебе подойдёт?</h2>
+        <p>Ответь на 6 вопросов. Результат — это рекомендация, а не приговор.</p>
+        <div class="quiz-box" id="quiz" aria-live="polite">Для теста нужен включённый JavaScript.</div>
+    </main>
+
+    <footer>
+        <p>© 2026 CodeRTU</p>
+    </footer>
+
+    <script>
+        // Порядок ответов в каждом вопросе: C++, Python, JavaScript
+        const keys = ["cpp", "python", "js"];
+
+        const questions = [
+            ["Что тебе интереснее всего создать?", "Игру или быструю программу", "Нейросеть, бота или анализ данных", "Сайт или веб-приложение"],
+            ["Что для тебя важнее в начале?", "Понять, как устроен компьютер", "Простой и понятный код", "Сразу видеть результат на экране"],
+            ["Как ты подходишь к сложным задачам?", "Разбираюсь в деталях, даже если это долго", "Ищу самый короткий путь к решению", "Пробую и сразу проверяю, что изменилось"],
+            ["Какая задача тебе ближе?", "Ускорить программу до предела", "Автоматизировать скучную работу", "Сделать удобные кнопки и анимации"],
+            ["Что тебе нравится больше?", "Физика и то, как всё работает внутри", "Математика, логика и статистика", "Дизайн и визуальное творчество"],
+            ["Где должна работать твоя первая программа?", "На компьютере, консоли или микроконтроллере", "Скриптом или на сервере", "В браузере, чтобы показать друзьям"]
+        ];
+
+        const results = {
+            cpp: { name: "C++", page: "cpp.html", course: "https://stepik.org/course/211750/promo", text: "Тебе интересны скорость и внутреннее устройство программ. Начинать сложнее, зато хорошо понимаешь основы." },
+            python: { name: "Python", page: "python.html", course: "https://stepik.org/course/58852/promo", text: "Тебе подойдёт простой и универсальный язык: данные, ИИ, боты и автоматизация." },
+            js: { name: "JavaScript", page: "javascript.html", course: "https://stepik.org/course/2223/promo", text: "Тебе нравится видеть результат сразу. Начни с сайтов и интерактивных страниц." }
+        };
+
+        // Перемешиваем порядок ответов, чтобы его нельзя было угадать
+        const orders = questions.map(() => [0, 1, 2].sort(() => Math.random() - 0.5));
+        const box = document.getElementById("quiz");
+        let answers = [];
+
+        function bar(percent) {
+            return `<div class="quiz-track"><div class="quiz-fill" style="width:${percent}%"></div></div>`;
+        }
+
+        function showQuestion() {
+            const i = answers.length;
+            const [title, ...options] = questions[i];
+            box.innerHTML =
+                `<div class="quiz-step">Вопрос ${i + 1} из ${questions.length}</div>` +
+                bar(i / questions.length * 100) +
+                `<h3>${title}</h3>` +
+                orders[i].map(k => `<button type="button" class="quiz-option" data-key="${keys[k]}">${options[k]}</button>`).join("") +
+                (i ? `<button type="button" class="quiz-back">Назад</button>` : "");
+        }
+
+        function showResult() {
+            const score = key => answers.filter(a => a === key).length;
+            // При равенстве баллов порядок такой: Python, JavaScript, C++
+            const ranking = ["python", "js", "cpp"].sort((a, b) => score(b) - score(a));
+            const best = results[ranking[0]];
+            const tie = score(ranking[0]) === score(ranking[1]);
+
+            box.innerHTML =
+                `<div class="quiz-step">Твой результат</div>` +
+                `<h3>${best.name}</h3>` +
+                `<p>${best.text}</p>` +
+                (tie ? `<p>${results[ranking[1]].name} набрал столько же баллов, посмотри и его.</p>` : "") +
+                ranking.map(key => {
+                    const percent = Math.round(score(key) / questions.length * 100);
+                    return `<div class="quiz-row"><span>${results[key].name}: ${percent}%</span>${bar(percent)}</div>`;
+                }).join("") +
+                `<div class="quiz-actions">
+                    <a class="quiz-link" href="${best.page}">О языке ${best.name}</a>
+                    <a class="quiz-link" href="${best.course}" target="_blank">Бесплатный курс</a>
+                    <button type="button" class="quiz-link secondary quiz-restart">Пройти заново</button>
+                </div>`;
+        }
+
+        box.addEventListener("click", event => {
+            const button = event.target.closest("button");
+            if (!button) return;
+
+            if (button.dataset.key) answers.push(button.dataset.key);
+            else if (button.classList.contains("quiz-back")) answers.pop();
+            else answers = [];
+
+            answers.length < questions.length ? showQuestion() : showResult();
+        });
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
